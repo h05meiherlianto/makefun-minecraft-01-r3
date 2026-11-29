@@ -1,7 +1,7 @@
 {
   "cover": "01-title.png",
   "seed": 20261129,
-  "viewport": { "width": 1440, "height": 900 },
+  "viewport": { "width": 1120, "height": 700 },
   "scenes": [
     {
       "file": "01-title.png",

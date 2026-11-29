@@ -4,7 +4,7 @@
   "tagline": "Bridge a crumbling archipelago and recover twelve sunstones before the sky lets go.",
   "version": "1.0.0",
   "license": "MIT",
-  "builtAt": "2026-11-29T07:06:58.496Z",
+  "builtAt": "2026-11-29T07:13:30.418Z",
   "kitAnchor": {
     "anchor": "b445364a52c0e62e0fc14362a85bb6bddd62475b",
     "round": 34375901,
@@ -167,23 +167,23 @@
   "screenshots": [
     {
       "path": "screenshots/01-title.png",
-      "bytes": 1277701,
-      "sha256": "97c771983dac0fae9515962484ad04c0bca43d7a8f7dd40fbca5ecab6ecaadaa"
+      "bytes": 237682,
+      "sha256": "136d3278f4398a628bd5ad0458005a902fec2fdf20519dc839214a1ee7e2c9e4"
     },
     {
       "path": "screenshots/02-gameplay.png",
-      "bytes": 477612,
-      "sha256": "5bf31da30807fe2c2133919e8cdd124ed630d2775d290563278bf0a4f45aeb85"
+      "bytes": 157504,
+      "sha256": "17bf9147bfba62a58aa8630f8ed6ee2430526f1c54cafa733e3d646aa194ba46"
     },
     {
       "path": "screenshots/03-victory.png",
-      "bytes": 830000,
-      "sha256": "fbd31cfd5fe748730415456bfe350b1e8c276f7a32d321110cb1cd4c65cf5fbe"
+      "bytes": 205465,
+      "sha256": "89371cbaa14c5454eaa1ce539d818a529849db0bfed313fe2a33125fd239d107"
     },
     {
       "path": "screenshots/shots.json",
       "bytes": 953,
-      "sha256": "1dc8752261035749d0c2a2d46a79dddff4a40ecdf39be95b01f1583ff18c323e"
+      "sha256": "83f9b21cc42cfe96352121139cf6393e788d73b8506fba4c5b3b8f1712c47100"
     }
   ],
   "verification": {
