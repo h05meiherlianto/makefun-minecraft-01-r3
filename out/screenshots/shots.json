@@ -1,0 +1,28 @@
+{
+  "cover": "01-title.png",
+  "seed": 20261129,
+  "viewport": { "width": 1440, "height": 900 },
+  "scenes": [
+    {
+      "file": "01-title.png",
+      "mode": "start",
+      "title": "Title screen",
+      "caption": "The Skyfall chain at dawn: five crumbling isles, seven sky-specks, and twelve sunstone beams on the horizon.",
+      "query": "?shot=start&seed=20261129"
+    },
+    {
+      "file": "02-gameplay.png",
+      "mode": "play",
+      "title": "Mid-collapse gameplay",
+      "caption": "Five sunstones secured, a sunbrick bridge reaching for Ember Reach, and the rim of the isle shearing away with the collapse clock at 0:07.",
+      "query": "?shot=play&seed=20261129"
+    },
+    {
+      "file": "03-victory.png",
+      "mode": "end",
+      "title": "Isle secured",
+      "caption": "All twelve sunstones recovered — the win screen with the 12 / 12 counter still burning in the HUD.",
+      "query": "?shot=end&seed=20261129"
+    }
+  ]
+}

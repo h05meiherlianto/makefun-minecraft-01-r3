@@ -1,0 +1,13 @@
+{
+  "name": "skyfall-isle",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Skyfall Isle — a first-person voxel sky-sandbox that runs on plain static files.",
+  "scripts": {
+    "start": "node serve.ts",
+    "build": "node main.ts",
+    "check": "node --check serve.ts"
+  },
+  "license": "MIT"
+}

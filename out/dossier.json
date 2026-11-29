@@ -1,0 +1,194 @@
+{
+  "kit": "makefun",
+  "name": "Skyfall Isle",
+  "tagline": "Bridge a crumbling archipelago and recover twelve sunstones before the sky lets go.",
+  "version": "1.0.0",
+  "license": "MIT",
+  "builtAt": "2026-11-29T07:06:58.496Z",
+  "kitAnchor": {
+    "anchor": "b445364a52c0e62e0fc14362a85bb6bddd62475b",
+    "round": 34375901,
+    "wallet": "HP5PhKYKEMh4eb4JQDD2DLijjq3C1bCEHFo72FpLzEuJ"
+  },
+  "cover": "screenshots/01-title.png",
+  "images": [
+    {
+      "src": "screenshots/01-title.png",
+      "mode": "start",
+      "title": "Title screen",
+      "caption": "The Skyfall chain at dawn: five crumbling isles, seven sky-specks, and twelve sunstone beams on the horizon.",
+      "query": "?shot=start&seed=20261129"
+    },
+    {
+      "src": "screenshots/02-gameplay.png",
+      "mode": "play",
+      "title": "Mid-collapse gameplay",
+      "caption": "Five sunstones secured, a sunbrick bridge reaching for Ember Reach, and the rim of the isle shearing away with the collapse clock at 0:07.",
+      "query": "?shot=play&seed=20261129"
+    },
+    {
+      "src": "screenshots/03-victory.png",
+      "mode": "end",
+      "title": "Isle secured",
+      "caption": "All twelve sunstones recovered — the win screen with the 12 / 12 counter still burning in the HUD.",
+      "query": "?shot=end&seed=20261129"
+    }
+  ],
+  "schema": {
+    "name": "makefun/dossier",
+    "version": 1,
+    "imageFields": [
+      "src",
+      "mode",
+      "title",
+      "caption",
+      "query"
+    ]
+  },
+  "text": {
+    "title": "Skyfall Isle",
+    "summary": "A first-person voxel sky-sandbox: bridge a crumbling archipelago and recover twelve sunstones before the sky lets go.",
+    "readme": "# Skyfall Isle\n\nA first-person voxel sky-sandbox that runs on plain static files. You wake on **Hearthrise** at the centre of a drifting archipelago. Twelve sunstones hang above the four outer isles, and every thirty seconds the rim of every island shears away — taking the bridge you built with it.\n\nMine stone, stack blocks across the void, and bring all twelve sunstones home before the sky runs out of ground.\n\n![Title screen](screenshots/01-title.png)\n![Mid-collapse gameplay](screenshots/02-gameplay.png)\n![Isle secured](screenshots/03-victory.png)\n\n## How to play\n\n- **Recover 12 sunstones.** Three hang above each of Ember Reach, Gloam Hollow, Frostspire and Prism Deck. Stand on the starquartz pedestal beneath one to claim it.\n- **Bridge the gaps.** Mine blocks with the left mouse button and place them with the right. Sunbrick, cloudstone, moss, amberwood and the rest all work; mined blocks go straight into your hotbar.\n- **Beat the collapse.** The `RIM COLLAPSE` meter runs down from thirty seconds. When it empties, the outermost band of every island breaks off — including any blocks you placed there. Plan your bridges inward.\n- **Watch your step.** Falling respawns you on the last safe ground, costs eight seconds of collapse clock and thirty points.\n- Score comes from sunstones (+100), placed blocks (+2) and time survived. The run ends when the twelfth sunstone is secured.\n\n## Controls\n\n| Input | Action |\n| --- | --- |\n| `W` `A` `S` `D` / arrows | move |\n| `Space` | jump |\n| `Shift` | sprint |\n| Mouse | look (click the view to capture the pointer) |\n| Left mouse | mine the highlighted block |\n| Right mouse | place the selected block |\n| `1`–`9` / mouse wheel | choose a hotbar slot |\n| `R` | restart the run |\n| `Esc` | release the pointer (pause) |\n\n## Run it\n\nThe game needs no build step and no network access at runtime — three.js is vendored in `game/vendor/`.\n\n```bash\nnpm start          # or: node serve.ts\n# → http://localhost:8080\n```\n\n`serve.ts` is a dependency-free static server for `game/`. Any static file server works instead, for example `python3 -m http.server -d game 8080`. The page must be served over HTTP (not opened as a `file://` URL) because it uses ES modules.\n\n## Screenshot modes\n\nAppend `?shot=start`, `?shot=play` or `?shot=end` (optionally with `&seed=N`) to stage a deterministic scene for capture:\n\n| Mode | Scene |\n| --- | --- |\n| `?shot=start` | title screen over a slow orbit of the archipelago |\n| `?shot=play` | mid-run view on a bridge toward Ember Reach: 5 / 12 sunstones, 0:07 collapse clock, rim freshly sheared |\n| `?shot=end` | victory screen after the twelfth sunstone, HUD reading 12 / 12 |\n\nEach mode sets `window.__shotReady = true` once the first frames have rendered, so automation can wait before taking a picture. The shipped captures live in `screenshots/` and are described in `screenshots/shots.json`.\n\n## Project layout\n\n```\ngame/\n  index.html        overlays, HUD markup, entry point\n  css/style.css     HUD, title, pause and win screens\n  js/main.js        bootstrap, input, game loop, shot staging\n  js/world.js       island generation, chunk meshing, sunstones, collapse\n  js/player.js      movement, collision and voxel raycasting\n  js/blocks.js      procedural texture atlas and hotbar definitions\n  js/hud.js         DOM HUD bindings\n  js/sky.js         gradient sky, sun, clouds\n  js/fx.js          particle bursts\n  js/audio.js       WebAudio synthesised sound effects\n  js/rng.js         seeded RNG and hashing\n  vendor/three.module.js   three.js r160, vendored\nserve.ts            zero-dependency static server\nmain.ts             builds out/ and writes out/dossier.json\nscreenshots/        cover + gameplay + victory captures and shots.json\n```\n\n## Build the hand-in\n\n```bash\nmkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts\n```\n\nThis copies `game/` and `screenshots/` into `out/` and writes `out/dossier.json` with the cover image, full image list, schema, descriptive text, per-file SHA-256 manifest, controls, world reference and the drand anchor from `.makefun/freshness.json`.\n\n## Tech\n\n- **three.js r160** (vendored, no CDN) on plain ES modules — no bundler, no framework.\n- **Chunked voxel meshing** (16³ chunks) with per-vertex ambient occlusion and a single draw call per chunk.\n- **Fully procedural art**: the block atlas is painted to a canvas at boot; there are no image files.\n- **Synthesised audio**: every effect and the victory fanfare are built with WebAudio oscillators and noise; there are no audio files.\n- **Seeded generation** (`seed` URL parameter) so islands, decorations and sunstones are reproducible.\n- **Offline and self-contained**: no external requests at runtime.\n\n## License\n\nMIT — see [LICENSE](LICENSE).\n"
+  },
+  "entry": "game/index.html",
+  "runtime": "plain static files · ES modules · three.js vendored locally",
+  "offline": true,
+  "screenShots": {
+    "modes": [
+      "start",
+      "play",
+      "end"
+    ],
+    "usage": "?shot=start|play|end&seed=N",
+    "readySignal": "window.__shotReady",
+    "defaultSeed": 20261129
+  },
+  "controls": {
+    "move": "WASD",
+    "jump": "Space",
+    "sprint": "Shift",
+    "look": "mouse (pointer lock)",
+    "mine": "left click",
+    "place": "right click",
+    "hotbar": "1-9 or mouse wheel",
+    "restart": "R"
+  },
+  "world": {
+    "name": "The Skyfall Chain",
+    "islands": [
+      "Hearthrise",
+      "Ember Reach",
+      "Gloam Hollow",
+      "Frostspire",
+      "Prism Deck"
+    ],
+    "homeIsland": "Hearthrise",
+    "skyIsles": 4,
+    "sunstones": 12,
+    "blockTypes": [
+      "Sunbrick",
+      "Cloudstone",
+      "Mosscap",
+      "Amberwood",
+      "Skyglass",
+      "Frostleaf",
+      "Emberrock",
+      "Starquartz",
+      "Prismite"
+    ],
+    "collapseIntervalSeconds": 30,
+    "collapseRule": "The outermost band of every island shears away each wave, taking any player blocks built there with it.",
+    "fallPenalty": "respawn on last safe island, -8s on the collapse clock, -30 score"
+  },
+  "audio": "all effects synthesised with WebAudio (no audio files)",
+  "art": "procedural pixel-art atlas painted at boot (no image files)",
+  "files": [
+    {
+      "path": "game/css/style.css",
+      "bytes": 13558,
+      "sha256": "a77331ca7c1ddd9da98b9fc3de930ac1424c3c8e391b9e77eae444a15a81e757"
+    },
+    {
+      "path": "game/index.html",
+      "bytes": 4811,
+      "sha256": "d273f29e51deca20db6a2c582f8740519630689aa46145056ba518a7322b45a9"
+    },
+    {
+      "path": "game/js/audio.js",
+      "bytes": 4276,
+      "sha256": "bc5119f462cd9b84bf411649bba8036025cb08cdc672c2b9b1d00590706deb95"
+    },
+    {
+      "path": "game/js/blocks.js",
+      "bytes": 6384,
+      "sha256": "d7b4e3dac73c0cfc614cbc74be655ba60bbdc9efe83ade0468251b2db3c11908"
+    },
+    {
+      "path": "game/js/fx.js",
+      "bytes": 2436,
+      "sha256": "6cdd58ad1a41e00896d16882a35d03937c33a923f285ce1ebed69995d92bc070"
+    },
+    {
+      "path": "game/js/hud.js",
+      "bytes": 4465,
+      "sha256": "c8355fdbe5884f946afbc984eda3c3bebd9b7fbb9c979423970b4dbd8750380d"
+    },
+    {
+      "path": "game/js/main.js",
+      "bytes": 18033,
+      "sha256": "c5368dfd9d248395426fa1c060553ecfa77607abb5fb707d392b2a69b81cb134"
+    },
+    {
+      "path": "game/js/player.js",
+      "bytes": 6670,
+      "sha256": "f1246c3c48050c08ccf4a957eaa89901e1cc48b1aecfc91b32078147dd4ca47c"
+    },
+    {
+      "path": "game/js/rng.js",
+      "bytes": 956,
+      "sha256": "81e716f7710939eee7c765d0ac68b4af101080e98584ef076bf3da229e76988b"
+    },
+    {
+      "path": "game/js/sky.js",
+      "bytes": 4567,
+      "sha256": "aa075c6b6f6c7de2e46f6d412f0a844d8962d2c1803a6ca3c8ec2ea65c1d635d"
+    },
+    {
+      "path": "game/js/world.js",
+      "bytes": 20689,
+      "sha256": "298faf9b6d73884f646aa8e5818a0744faa0798fb40c14d5a1afc9df938157e4"
+    },
+    {
+      "path": "game/vendor/three.module.js",
+      "bytes": 1272972,
+      "sha256": "76dea8151bc9352aef3528b4262e249b2604f62543828328db978d060d61a495"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "screenshots/01-title.png",
+      "bytes": 1277701,
+      "sha256": "97c771983dac0fae9515962484ad04c0bca43d7a8f7dd40fbca5ecab6ecaadaa"
+    },
+    {
+      "path": "screenshots/02-gameplay.png",
+      "bytes": 477612,
+      "sha256": "5bf31da30807fe2c2133919e8cdd124ed630d2775d290563278bf0a4f45aeb85"
+    },
+    {
+      "path": "screenshots/03-victory.png",
+      "bytes": 830000,
+      "sha256": "fbd31cfd5fe748730415456bfe350b1e8c276f7a32d321110cb1cd4c65cf5fbe"
+    },
+    {
+      "path": "screenshots/shots.json",
+      "bytes": 953,
+      "sha256": "1dc8752261035749d0c2a2d46a79dddff4a40ecdf39be95b01f1583ff18c323e"
+    }
+  ],
+  "verification": {
+    "jsSyntax": "node --check across every authored JS module",
+    "browserPlayTest": "Playwright Chromium: movement, mining, placing, sunstone pickup, rim collapse, win screen, restart",
+    "runtimeNetwork": "no external requests; three.js served from game/vendor"
+  }
+}

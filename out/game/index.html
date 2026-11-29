@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Skyfall Isle — a first-person voxel sky-sandbox. Mine, build and bridge between crumbling floating islands to recover twelve sunstones." />
+  <title>Skyfall Isle</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f1d2b'/%3E%3Cpath d='M16 5l3.2 7.8L27 16l-7.8 3.2L16 27l-3.2-7.8L5 16l7.8-3.2z' fill='%23ffc84d'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <canvas id="scene" aria-label="Skyfall Isle game view"></canvas>
+
+  <div id="hud" class="hidden">
+    <div class="hud-top">
+      <section class="panel status-panel">
+        <div class="sunstone-row">
+          <span class="sun-icon" aria-hidden="true">✦</span>
+          <span id="sun-count" class="sun-count">0 <em>/ 12</em></span>
+        </div>
+        <div class="readout-label">SUNSTONES SECURED</div>
+        <div class="crumble-block">
+          <div class="crumble-head">
+            <span>RIM COLLAPSE</span>
+            <span id="crumble-time" class="mono">0:30</span>
+          </div>
+          <div class="bar"><div id="crumble-fill" class="bar-fill"></div></div>
+        </div>
+      </section>
+
+      <section class="panel stats-panel">
+        <div class="stat"><span>SCORE</span><strong id="score" class="mono">0</strong></div>
+        <div class="stat"><span>CARRIED</span><strong id="carried" class="mono">0</strong></div>
+        <div class="stat"><span>ALTITUDE</span><strong id="altitude" class="mono">0 m</strong></div>
+      </section>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <div id="crosshair" class="crosshair" aria-hidden="true"><i></i><i></i><b></b></div>
+
+    <div class="hud-bottom">
+      <div id="hotbar" class="hotbar" role="toolbar" aria-label="Block hotbar"></div>
+      <div id="slot-name" class="slot-name">Sunbrick</div>
+    </div>
+
+    <button id="restart-btn" class="restart-btn" type="button">RESTART <kbd>R</kbd></button>
+    <div class="hint-strip">LMB mine · RMB place · 1–9 / wheel select</div>
+  </div>
+
+  <div id="overlay-start" class="overlay start-overlay">
+    <div class="vignette"></div>
+    <div class="start-card">
+      <div class="eyebrow"><span></span>A FLOATING ISLAND EXPEDITION<span></span></div>
+      <h1 class="title">SKYFALL<span class="title-accent">ISLE</span></h1>
+      <p class="tagline">
+        Twelve sunstones hang above a chain of drifting isles. Mine the stone,
+        build your bridge, and reach them before the rims give way.
+      </p>
+      <button id="play-btn" class="cta" type="button">CLICK TO PLAY</button>
+      <div class="controls-grid">
+        <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>move</span></div>
+        <div><kbd>SPACE</kbd><span>jump</span></div>
+        <div><kbd>SHIFT</kbd><span>sprint</span></div>
+        <div><kbd>MOUSE</kbd><span>look</span></div>
+        <div><kbd>LMB</kbd><span>mine</span></div>
+        <div><kbd>RMB</kbd><span>place</span></div>
+        <div><kbd>1–9</kbd><span>block slot</span></div>
+        <div><kbd>R</kbd><span>restart</span></div>
+      </div>
+      <div class="seed-tag">WORLD SEED <span id="seed-label" class="mono">—</span></div>
+    </div>
+  </div>
+
+  <div id="overlay-pause" class="overlay pause-overlay hidden">
+    <div class="pause-card">
+      <div class="eyebrow"><span></span>EXPEDITION PAUSED<span></span></div>
+      <h2>The isle waits.</h2>
+      <p>Click anywhere to return to the sky.</p>
+      <button id="resume-btn" class="cta" type="button">RESUME</button>
+    </div>
+  </div>
+
+  <div id="overlay-win" class="overlay win-overlay hidden">
+    <div class="vignette"></div>
+    <div class="win-card">
+      <div class="eyebrow"><span></span>EXPEDITION COMPLETE<span></span></div>
+      <div class="win-sun" aria-hidden="true">✦</div>
+      <h2 class="win-title">Isle Secured</h2>
+      <p class="win-sub">All twelve sunstones burn bright again. The sky keeps its light.</p>
+      <div class="win-stats">
+        <div><span>SCORE</span><strong id="win-score" class="mono">0</strong></div>
+        <div><span>TIME</span><strong id="win-time" class="mono">0:00</strong></div>
+        <div><span>WAVES SURVIVED</span><strong id="win-waves" class="mono">0</strong></div>
+        <div><span>FALLS</span><strong id="win-falls" class="mono">0</strong></div>
+      </div>
+      <button id="again-btn" class="cta" type="button">PLAY AGAIN</button>
+    </div>
+  </div>
+
+  <noscript>Skyfall Isle needs JavaScript and WebGL.</noscript>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
