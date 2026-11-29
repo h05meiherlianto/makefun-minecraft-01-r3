@@ -1,8 +1,14 @@
 # Skyfall Isle
 
+[![make.fun · make-minecraft-01](https://make.fun/badge/make-minecraft-01.svg)](https://make.fun/bounty/make-minecraft-01?utm_source=github&utm_medium=readme&utm_campaign=make-minecraft-01)
+[![rank](https://make.fun/badge/make-minecraft-01/h05meiherlianto/makefun-minecraft-01-r3/rank.svg)](https://make.fun/bounty/make-minecraft-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=make-minecraft-01)
+[![reward](https://make.fun/badge/make-minecraft-01/h05meiherlianto/makefun-minecraft-01-r3/reward.svg)](https://make.fun/bounty/make-minecraft-01?utm_source=github&utm_medium=readme&utm_campaign=make-minecraft-01)
+
 A first-person voxel sky-sandbox that runs on plain static files. You wake on **Hearthrise** at the centre of a drifting archipelago. Twelve sunstones hang above the four outer isles, and every thirty seconds the rim of every island shears away — taking the bridge you built with it.
 
 Mine stone, stack blocks across the void, and bring all twelve sunstones home before the sky runs out of ground.
+
+Built for the [make.fun "Make Minecraft (with a twist!)" bounty](https://make.fun/bounty/make-minecraft-01).
 
 ![Title screen](screenshots/01-title.png)
 ![Mid-collapse gameplay](screenshots/02-gameplay.png)
